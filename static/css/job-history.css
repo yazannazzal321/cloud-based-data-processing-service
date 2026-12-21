@@ -1,0 +1,105 @@
+/* Job History */
+#job-history {
+    margin-top: 24px;
+}
+
+#jobsTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#jobsTable th,
+#jobsTable td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee9f0;
+    font-size: 13px;
+}
+
+#jobsTable th {
+    color: #856798;
+    font-weight: 600;
+}
+
+.job-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-queued {
+    background: #f1edf5;
+    color: #856798;
+}
+
+.status-running {
+    background: #fff4dc;
+    color: #946500;
+}
+
+.status-completed {
+    background: #e8f5ed;
+    color: #287747;
+}
+
+.status-failed {
+    background: #fdeaea;
+    color: #b42318;
+}
+
+#jobsTable a {
+    color: #856798;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#jobsTable a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    #job-history .dataset-table-wrap {
+        overflow-x: auto;
+    }
+
+    #jobsTable {
+        min-width: 760px;
+    }
+}
+
+
+/* User-selectable Spark processing options */
+.processing-options {
+    margin: 20px 0;
+    padding: 18px;
+    border: 1px solid #eee9f0;
+    border-radius: 10px;
+    background: #fcfbfd;
+}
+.processing-options h4 {
+    margin: 14px 0 10px;
+    color: #684e7b;
+    font-size: 14px;
+}
+.processing-options h4:first-child { margin-top: 0; }
+.option-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px 16px;
+}
+.option-grid label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #625b68;
+    font-size: 13px;
+    cursor: pointer;
+}
+.option-grid input[type="checkbox"] {
+    accent-color: #856798;
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+}

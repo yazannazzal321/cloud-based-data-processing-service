@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Analytics | Data Intelligence</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/job-history.css') }}">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">CA</div>
+
+                <div>
+                    <h2>Cloud Analytics</h2>
+                    <span>DATA INTELLIGENCE</span>
+                </div>
+
+            </div>
+
+
+            <div class="nav-title">MAIN MENU</div>
+
+            <a href="/" class="nav-item active">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="#upload" class="nav-item">
+                <span class="nav-icon">↑</span>
+                Upload Dataset
+            </a>
+
+            <a href="#job-history" class="nav-item">
+                <span class="nav-icon">◷</span>
+                Job History
+            </a>
+
+            <a href="#monthly" class="nav-item">
+                <span class="nav-icon">◷</span>
+                Category Analysis
+            </a>
+
+            <a href="#countries" class="nav-item">
+                <span class="nav-icon">◎</span>
+                Countries
+            </a>
+
+            <a href="#products" class="nav-item">
+                <span class="nav-icon">▤</span>
+                Products
+            </a>
+
+
+            <div class="nav-title">PLATFORM</div>
+
+            <div class="nav-item">
+                <span class="nav-icon">S3</span>
+                AWS S3 Storage
+            </div>
+
+            <div class="nav-item">
+                <span class="nav-icon">SP</span>
+                Apache Spark
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <p>Cloud Infrastructure</p>
+
+                <span>
+                    Powered by AWS and Apache Spark
+                </span>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+        <main class="main">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h2>Analytics Dashboard</h2>
+
+                    <p>
+                        Cloud Data Analytics Platform
+                    </p>
+
+                </div>
+
+
+                <div class="top-status">
+
+                    <span class="dot"></span>
+
+                    Analytics Dashboard
+
+                </div>
+
+            </header>
+
+
+            <div class="content">
+
+
+                <!-- =====================================
+                 WELCOME SECTION
+            ====================================== -->
+
+                <section class="welcome">
+
+                    <div>
+
+                        <h1>Welcome to Analytics</h1>
+
+                        <p>
+                            Explore your uploaded datasets and review
+                            their analytics through one centralized platform.
+                        </p>
+
+                    </div>
+
+
+                    <div class="date-label">
+                        DATASET ANALYTICS
+                    </div>
+
+                </section>
+
+
+
+                <!-- =====================================
+                 DATASET UPLOAD
+            ====================================== -->
+
+                <section class="upload-section" id="upload">
+
+                    <div class="panel">
+
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <h3>Dataset Upload</h3>
+
+                                <p class="upload-description">
+                                    Upload your dataset and let Apache Spark
+                                    inspect, prepare and process your data.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <form action="/upload" method="POST" enctype="multipart/form-data" class="upload-form">
+
+
+                            <div class="upload-input">
+
+                                <input type="file" name="dataset" accept=".csv,.parquet,.json" required>
+
+                                <p>
+                                    Supported formats: CSV, JSON and Parquet
+                                </p>
+
+                                <p>
+                                    Maximum file size: 100 MB
+                                </p>
+
+                            </div>
+
+
+
+                            <div class="processing-options">
+                                <h4>Data Preparation</h4>
+                                <div class="option-grid">
+                                    <label><input type="checkbox" name="operations" value="normalize_blanks" checked>
+                                        Convert blank text values to NULL</label>
+                                    <label><input type="checkbox" name="operations" value="remove_empty_rows" checked>
+                                        Remove completely empty rows</label>
+                                    <label><input type="checkbox" name="operations" value="remove_duplicates" checked>
+                                        Remove duplicate rows</label>
+                                </div>
+
+                                <h4>Data Analytics</h4>
+                                <div class="option-grid">
+                                    <label><input type="checkbox" name="operations" value="category_distribution"
+                                            checked> Category Distribution</label>
+                                    <label><input type="checkbox" name="operations" value="grouped_aggregation" checked>
+                                        Grouped Aggregation</label>
+                                    <label><input type="checkbox" name="operations" value="numeric_correlation" checked>
+                                        Numeric Correlation</label>
+                                </div>
+
+                                <h4>Machine Learning</h4>
+                                <div class="option-grid">
+                                    <label><input type="checkbox" name="operations" value="kmeans" checked> K-Means
+                                        Clustering</label>
+                                    <label><input type="checkbox" name="operations" value="classification" checked>
+                                        Logistic Regression Classification</label>
+                                </div>
+                                <p class="upload-description">Selected operations will be executed by Apache Spark.
+                                    Results depend on the available columns and data quality.</p>
+                            </div>
+
+                            <button type="submit" class="upload-button">
+                                Upload and Process
+                            </button>
+
+
+                        </form>
+
+
+
+                        <!-- UPLOAD ERROR -->
+
+                        {% if upload_error %}
+
+                        <div class="error">
+                            {{ upload_error }}
+                        </div>
+
+                        {% endif %}
+
+
+                        <!-- =====================================
+                         JOB HISTORY
+                    ====================================== -->
+
+                        <section class="dataset-details" id="job-history">
+                            <div class="dataset-section-header">
+                                <h3>Job History</h3>
+                                <span>Monitor Spark processing jobs and download completed results</span>
+                            </div>
+
+                            <div class="dataset-table-wrap">
+                                <table class="dataset-table" id="jobsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Dataset</th>
+                                            <th>Job ID</th>
+                                            <th>Status</th>
+                                            <th>Started</th>
+                                            <th>Completed</th>
+                                            <th>Results</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for job in jobs %}
+                                        <tr>
+                                            <td>{{ job.filename }}</td>
+                                            <td>{{ job.job_id[:8] }}</td>
+                                            <td><span class="job-status status-{{ job.status }}">{{
+                                                    job.status|capitalize }}</span></td>
+                                            <td>{{ job.start_time or "—" }}</td>
+                                            <td>{{ job.end_time or "—" }}</td>
+                                            <td>
+                                                {% if job.status == "completed" %}
+                                                <a href="{{ url_for('index', job_id=job.job_id) }}">View results</a>
+                                                &nbsp;|&nbsp;
+                                                <a
+                                                    href="{{ url_for('download_job_results', job_id=job.job_id) }}">Download</a>
+                                                {% elif job.status == "failed" %}
+                                                <span title="{{ job.error_message or '' }}">Failed</span>
+                                                {% else %}
+                                                —
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                        {% else %}
+                                        <tr>
+                                            <td colspan="6">No jobs have been submitted yet.</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+
+                        <!-- =====================================
+                         PROCESSING RESULTS
+                    ====================================== -->
+
+                        {% if processing_result %}
+
+                        <div class="processing-results">
+
+
+                            <!-- Processing Header -->
+
+                            <div class="processing-heading">
+
+                                <h3>
+                                    Dataset Processing Results
+                                </h3>
+
+
+                                <span class="success-label">
+
+                                    <span class="success-dot"></span>
+
+                                    Processing Completed
+
+                                </span>
+
+                            </div>
+
+
+
+                            <p class="dataset-filename">
+
+                                <strong>Dataset:</strong>
+
+                                {{ processing_result.filename }}
+
+                            </p>
+
+
+
+                            <!-- Dataset Statistics -->
+
+                            <div class="stats">
+
+
+                                <div class="stat-card">
+
+                                    <div class="stat-top">
+
+                                        <span class="stat-label">
+                                            Original Rows
+                                        </span>
+
+                                    </div>
+
+                                    <div class="stat-value">
+                                        {{ "{:,}".format(processing_result.original_rows) }}
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="stat-card">
+
+                                    <div class="stat-top">
+
+                                        <span class="stat-label">
+                                            Total Columns
+                                        </span>
+
+                                    </div>
+
+                                    <div class="stat-value">
+                                        {{ processing_result.total_columns }}
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="stat-card">
+
+                                    <div class="stat-top">
+
+                                        <span class="stat-label">
+                                            Clean Rows
+                                        </span>
+
+                                    </div>
+
+                                    <div class="stat-value">
+                                        {{ "{:,}".format(processing_result.clean_rows) }}
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="stat-card">
+
+                                    <div class="stat-top">
+
+                                        <span class="stat-label">
+                                            Removed Rows
+                                        </span>
+
+                                    </div>
+
+                                    <div class="stat-value">
+                                        {{ "{:,}".format(processing_result.removed_rows) }}
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+
+                            <p class="processing-percentage">
+
+                                <strong>Removal Percentage:</strong>
+
+                                {{ processing_result.removal_percentage }}%
+
+                            </p>
+
+
+
+                            <!-- =====================================
+                             COLUMN STATISTICS
+                        ====================================== -->
+
+                            <div class="dataset-details">
+
+
+                                <div class="dataset-section-header">
+
+                                    <h3>
+                                        Column Statistics
+                                    </h3>
+
+                                    <span>
+                                        Data types, missing values and distinct values
+                                    </span>
+
+                                </div>
+
+
+
+                                <div class="dataset-table-wrap">
+
+                                    <table class="dataset-table">
+
+
+                                        <thead>
+
+                                            <tr>
+
+                                                <th>Column Name</th>
+
+                                                <th>Data Type</th>
+
+                                                <th>Null Values</th>
+
+                                                <th>Null Percentage</th>
+
+                                                <th>Distinct Values</th>
+
+                                            </tr>
+
+                                        </thead>
+
+
+
+                                        <tbody>
+
+                                            {% for column in processing_result.column_statistics %}
+
+                                            <tr>
+
+
+                                                <td class="column-name">
+                                                    {{ column.column }}
+                                                </td>
+
+
+                                                <td>
+
+                                                    <span class="data-type">
+                                                        {{ column.data_type }}
+                                                    </span>
+
+                                                </td>
+
+
+                                                <td>
+                                                    {{ "{:,}".format(column.null_count) }}
+                                                </td>
+
+
+                                                <td>
+                                                    {{ column.null_percentage }}%
+                                                </td>
+
+
+                                                <td>
+                                                    {{ "{:,}".format(column.distinct_count) }}
+                                                </td>
+
+
+                                            </tr>
+
+                                            {% endfor %}
+
+                                        </tbody>
+
+
+                                    </table>
+
+                                </div>
+
+
+                            </div>
+                            <!-- =====================================
+     DESCRIPTIVE STATISTICS
+====================================== -->
+
+                            <div class="dataset-details">
+
+                                <div class="dataset-section-header">
+
+                                    <h3>
+                                        Descriptive Statistics
+                                    </h3>
+
+                                    <span>
+                                        Statistical summary of numeric columns
+                                    </span>
+
+                                </div>
+
+                                {% if processing_result.descriptive_statistics %}
+
+                                <div class="dataset-table-wrap">
+
+                                    <table class="dataset-table">
+
+                                        <thead>
+                                            <tr>
+                                                <th>Column</th>
+                                                <th>Count</th>
+                                                <th>Mean</th>
+                                                <th>Std Dev</th>
+                                                <th>Minimum</th>
+                                                <th>Maximum</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+
+                                            {% for stat in processing_result.descriptive_statistics %}
+
+                                            <tr>
+                                                <td class="column-name">{{ stat.column }}</td>
+                                                <td>{{ "{:,}".format(stat.count) }}</td>
+                                                <td>{{ "%.2f"|format(stat.mean) if stat.mean is not none else "N/A" }}
+                                                </td>
+                                                <td>{{ "%.2f"|format(stat.stddev) if stat.stddev is not none else "N/A"
+                                                    }}</td>
+                                                <td>{{ stat.min }}</td>
+                                                <td>{{ stat.max }}</td>
+                                            </tr>
+
+                                            {% endfor %}
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                                {% else %}
+
+                                <p>No numeric columns available for descriptive statistics.</p>
+
+                                {% endif %}
+
+                            </div>
+
+
+
+                            <!-- =====================================
+                             DYNAMIC ANALYTICS
+                        ====================================== -->
+
+                            {% set analytics = processing_result.dynamic_analytics or {} %}
+
+                            <div class="dataset-details">
+
+                                <div class="dataset-section-header">
+                                    <h3>Dynamic Analytics</h3>
+                                    <span>Analytics generated automatically based on your dataset</span>
+                                </div>
+
+                                <!-- Category Distributions -->
+
+                                <div class="dataset-details">
+
+                                    <div class="dataset-section-header">
+                                        <h3>Category Distributions</h3>
+                                        <span>Frequency of values in categorical columns</span>
+                                    </div>
+
+                                    {% if analytics.category_distributions %}
+
+                                    {% for distribution in analytics.category_distributions %}
+
+                                    <h4>{{ distribution.column }}</h4>
+
+                                    <div class="dataset-table-wrap">
+                                        <table class="dataset-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Value</th>
+                                                    <th>Count</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for item in distribution["values"] %}
+                                                <tr>
+                                                    <td class="column-name">
+                                                        {{ item.value if item.value is not none else "NULL" }}
+                                                    </td>
+                                                    <td>{{ "{:,}".format(item.count) }}</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    {% endfor %}
+
+                                    {% else %}
+                                    <p>No categorical columns available for distribution analysis.</p>
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- Grouped Aggregations -->
+
+                                <div class="dataset-details">
+
+                                    <div class="dataset-section-header">
+                                        <h3>Grouped Aggregations</h3>
+                                        <span>Count, total and average grouped by category</span>
+                                    </div>
+
+                                    {% if analytics.grouped_aggregations %}
+
+                                    {% for aggregation in analytics.grouped_aggregations %}
+
+                                    <h4>
+                                        {{ aggregation.numeric_column }} by {{ aggregation.category_column }}
+                                    </h4>
+
+                                    <div class="dataset-table-wrap">
+                                        <table class="dataset-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>{{ aggregation.category_column }}</th>
+                                                    <th>Records</th>
+                                                    <th>Total</th>
+                                                    <th>Average</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for group in aggregation.groups %}
+                                                <tr>
+                                                    <td class="column-name">
+                                                        {{ group.category if group.category is not none else "NULL" }}
+                                                    </td>
+                                                    <td>{{ "{:,}".format(group.records) }}</td>
+                                                    <td>
+                                                        {{ "%.2f"|format(group.total) if group.total is not none else
+                                                        "N/A" }}
+                                                    </td>
+                                                    <td>
+                                                        {{ "%.2f"|format(group.average) if group.average is not none
+                                                        else "N/A" }}
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    {% endfor %}
+
+                                    {% else %}
+                                    <p>No suitable categorical and numeric columns were found for grouped analysis.</p>
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- Numeric Correlations -->
+
+                                <div class="dataset-details">
+
+                                    <div class="dataset-section-header">
+                                        <h3>Numeric Correlations</h3>
+                                        <span>Relationship between numeric columns</span>
+                                    </div>
+
+                                    {% if analytics.numeric_correlations %}
+
+                                    <div class="dataset-table-wrap">
+                                        <table class="dataset-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>First Column</th>
+                                                    <th>Second Column</th>
+                                                    <th>Correlation</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for correlation in analytics.numeric_correlations %}
+                                                <tr>
+                                                    <td class="column-name">{{ correlation.column_1 }}</td>
+                                                    <td class="column-name">{{ correlation.column_2 }}</td>
+                                                    <td>
+                                                        {{ "%.4f"|format(correlation.correlation) if
+                                                        correlation.correlation is not none else "N/A" }}
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    {% else %}
+                                    <p>Not enough numeric columns are available for correlation analysis.</p>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =====================================
+                             MACHINE LEARNING RESULTS
+                        ====================================== -->
+
+                            {% set ml = processing_result.ml_analytics or {} %}
+                            {% set kmeans = ml.get("kmeans", {}) %}
+                            {% set classification = ml.get("classification", {}) %}
+
+                            <div class="dataset-details">
+
+                                <div class="dataset-section-header">
+                                    <h3>Machine Learning Results</h3>
+                                    <span>Models executed by Apache Spark MLlib</span>
+                                </div>
+
+                                <div class="dataset-details">
+
+                                    <div class="dataset-section-header">
+                                        <h3>K-Means Clustering</h3>
+                                        <span>
+                                            Status:
+                                            {{ kmeans.get("status", "not available")|title }}
+                                        </span>
+                                    </div>
+
+                                    {% if kmeans.get("status") == "completed" %}
+
+                                    <div class="stats">
+                                        <div class="stat-card">
+                                            <div class="stat-label">Number of Clusters</div>
+                                            <div class="stat-value">
+                                                {{ kmeans.get("number_of_clusters", kmeans.get("clusters", [])|length)
+                                                }}
+                                            </div>
+                                        </div>
+
+                                        <div class="stat-card">
+                                            <div class="stat-label">Records Used</div>
+                                            <div class="stat-value">
+                                                {{ "{:,}".format(kmeans.get("records_used", 0)) if
+                                                kmeans.get("records_used") is not none else "Not reported" }}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <p class="processing-percentage">
+                                        <strong>Features:</strong>
+                                        {{ kmeans.get("features", [])|join(", ") if kmeans.get("features") else "Not
+                                        reported" }}
+                                    </p>
+
+                                    {% if kmeans.get("clusters") %}
+                                    <div class="dataset-table-wrap">
+                                        <table class="dataset-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Cluster</th>
+                                                    <th>Records</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for cluster in kmeans.get("clusters", []) %}
+                                                <tr>
+                                                    <td class="column-name">Cluster {{ cluster.cluster }}</td>
+                                                    <td>{{ "{:,}".format(cluster.records) }}</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    {% endif %}
+
+                                    {% else %}
+                                    <p>
+                                        K-Means was not completed:
+                                        {{ kmeans.get("reason") or "No result was returned for this dataset." }}
+                                    </p>
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="dataset-details">
+
+                                    <div class="dataset-section-header">
+                                        <h3>Classification</h3>
+                                        <span>
+                                            Status:
+                                            {{ classification.get("status", "not available")|title }}
+                                        </span>
+                                    </div>
+
+                                    {% if classification.get("status") == "completed" %}
+
+                                    <div class="stats">
+                                        <div class="stat-card">
+                                            <div class="stat-label">Accuracy</div>
+                                            <div class="stat-value">
+                                                {{ "%.2f"|format((classification.get("accuracy") or 0) * 100) }}%
+                                            </div>
+                                        </div>
+
+                                        <div class="stat-card">
+                                            <div class="stat-label">F1 Score</div>
+                                            <div class="stat-value">
+                                                {{ "%.2f"|format((classification.get("f1_score") or 0) * 100) }}%
+                                            </div>
+                                        </div>
+
+                                        <div class="stat-card">
+                                            <div class="stat-label">Target Column</div>
+                                            <div class="stat-value">
+                                                {{ classification.get("target_column") or "N/A" }}
+                                            </div>
+                                        </div>
+
+                                        <div class="stat-card">
+                                            <div class="stat-label">Classes</div>
+                                            <div class="stat-value">
+                                                {{ classification.get("classes", "N/A") }}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <p class="processing-percentage">
+                                        <strong>Features:</strong>
+                                        {{ classification.get("features", [])|join(", ") if
+                                        classification.get("features") else "Not reported" }}
+                                    </p>
+
+                                    <p class="processing-percentage">
+                                        <strong>Training Records:</strong>
+                                        {{ "{:,}".format(classification.get("training_records", 0)) }}
+                                        &nbsp; | &nbsp;
+                                        <strong>Testing Records:</strong>
+                                        {{ "{:,}".format(classification.get("testing_records", 0)) }}
+                                    </p>
+
+                                    {% else %}
+                                    <p>
+                                        Classification was not completed:
+                                        {{ classification.get("reason") or "No suitable target column or result was
+                                        returned for this dataset." }}
+                                    </p>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =====================================
+                             PERFORMANCE BENCHMARKING
+                        ====================================== -->
+
+                            <div class="dataset-details" id="performance">
+
+                                <div class="dataset-section-header">
+                                    <h3>Performance Benchmarking</h3>
+                                    <span>Compare two Spark tasks under available execution configurations</span>
+                                </div>
+
+                                {% if benchmark_result %}
+
+                                <p class="processing-percentage">
+                                    {{ benchmark_result.worker_note }}
+                                </p>
+                                <p class="processing-percentage">
+                                    Median execution time is used for Speedup and Efficiency calculations. Average time
+                                    and all three individual runs are also reported.
+                                </p>
+
+                                <div class="dataset-table-wrap">
+                                    <table class="dataset-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Task</th>
+                                                <th>Configuration</th>
+                                                <th>Run 1 (s)</th>
+                                                <th>Run 2 (s)</th>
+                                                <th>Run 3 (s)</th>
+                                                <th>Average (s)</th>
+                                                <th>Median (s)</th>
+                                                <th>Speedup</th>
+                                                <th>Efficiency</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for task in benchmark_result.tasks %}
+                                            {% for config in task.configurations %}
+                                            <tr>
+                                                <td class="column-name">{{ task.label }}</td>
+                                                <td>{{ config.master }}</td>
+                                                {% for run_time in config.times_seconds %}
+                                                <td>{{ "%.3f"|format(run_time) }}</td>
+                                                {% endfor %}
+                                                <td>{{ "%.3f"|format(config.average_seconds) }}</td>
+                                                <td><strong>{{ "%.3f"|format(config.median_seconds) }}</strong></td>
+                                                <td>{{ "%.2f"|format(config.speedup) }}x</td>
+                                                <td>{{ "%.1f"|format(config.efficiency_percent) }}%</td>
+                                            </tr>
+                                            {% endfor %}
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="chart-container" style="height:300px; margin-top:22px;">
+                                    <canvas id="benchmarkChart"></canvas>
+                                </div>
+
+                                <p class="dataset-output">
+                                    <strong>Benchmark results saved to cloud storage:</strong>
+                                    <code>{{ benchmark_result.s3_path }}</code>
+                                </p>
+
+                                {% else %}
+
+                                <p class="processing-percentage">
+                                    Run the same two Spark workloads three times for each available configuration.
+                                    The benchmark uses the cleaned dataset stored in S3.
+                                </p>
+
+                                <form action="/benchmark" method="POST" style="margin-top:14px;">
+                                    <input type="hidden" name="output_path" value="{{ processing_result.output_path }}">
+                                    <button type="submit" class="upload-button">
+                                        Run Performance Benchmark
+                                    </button>
+                                </form>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- =====================================
+                             DATA PREVIEW
+                        ====================================== -->
+
+                            <div class="dataset-details">
+
+
+                                <div class="dataset-section-header">
+
+                                    <h3>
+                                        Data Preview
+                                    </h3>
+
+                                    <span>
+                                        First 10 rows of the uploaded dataset
+                                    </span>
+
+                                </div>
+
+
+
+                                <div class="dataset-table-wrap">
+
+                                    <table class="dataset-table">
+
+
+                                        <thead>
+
+                                            <tr>
+
+                                                {% for column in processing_result.column_names %}
+
+                                                <th>
+                                                    {{ column }}
+                                                </th>
+
+                                                {% endfor %}
+
+                                            </tr>
+
+                                        </thead>
+
+
+
+                                        <tbody>
+
+                                            {% for row in processing_result.preview %}
+
+                                            <tr>
+
+                                                {% for column in processing_result.column_names %}
+
+                                                <td title="{{ row[column] if row[column] is not none else 'NULL' }}">
+
+                                                    {% if row[column] is none %}
+
+                                                    <span class="null-value">
+                                                        NULL
+                                                    </span>
+
+                                                    {% else %}
+
+                                                    {{ row[column] }}
+
+                                                    {% endif %}
+
+                                                </td>
+
+                                                {% endfor %}
+
+                                            </tr>
+
+                                            {% endfor %}
+
+                                        </tbody>
+
+
+                                    </table>
+
+                                </div>
+
+
+
+                                {% if not processing_result.preview %}
+
+                                <p class="empty-preview">
+                                    No data available for preview.
+                                </p>
+
+                                {% endif %}
+
+
+                            </div>
+
+
+
+                            <!-- =====================================
+                             DATA PREPARATION OPERATIONS
+                        ====================================== -->
+
+                            <div class="dataset-details">
+
+
+                                <div class="dataset-section-header">
+
+                                    <h3>
+                                        Data Preparation Operations
+                                    </h3>
+
+                                    <span>
+                                        Operations performed by Apache Spark
+                                    </span>
+
+                                </div>
+
+
+
+                                <ul class="operations-list">
+
+                                    {% for operation in processing_result.preparation_operations %}
+
+                                    <li>
+
+                                        <span class="operation-check">
+                                            ✓
+                                        </span>
+
+                                        {{ operation }}
+
+                                    </li>
+
+                                    {% endfor %}
+
+                                </ul>
+
+
+                            </div>
+
+
+
+                            <!-- OUTPUT LOCATION -->
+
+                            <div class="dataset-output">
+
+                                <strong>
+                                    Cleaned Dataset Output
+                                </strong>
+
+                                <code>
+                                {{ processing_result.output_path }}
+                            </code>
+
+                            </div>
+
+
+                        </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =====================================
+                 DASHBOARD ERROR
+            ====================================== -->
+
+                {% if error %}
+
+                <div class="error">
+
+                    Data loading error: {{ error }}
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- =====================================
+                 DATASET OVERVIEW
+            ====================================== -->
+
+                <section class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Rows Analyzed</span>
+                            <div class="stat-icon icon-blue">R</div>
+                        </div>
+                        <div class="stat-value">{{ "{:,}".format(total_rows) }}</div>
+                        <div class="stat-description">Records in the processed dataset</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Total Columns</span>
+                            <div class="stat-icon icon-green">C</div>
+                        </div>
+                        <div class="stat-value">{{ "{:,}".format(total_columns) }}</div>
+                        <div class="stat-description">Fields detected by Apache Spark</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Missing Values</span>
+                            <div class="stat-icon icon-orange">M</div>
+                        </div>
+                        <div class="stat-value">{{ "{:,}".format(missing_values) }}</div>
+                        <div class="stat-description">Null values across all columns</div>
+                    </div>
+
+                </section>
+
+
+                <!-- =====================================
+                 DATASET ANALYTICS CHARTS
+            ====================================== -->
+
+                <section class="charts">
+
+                    <div class="panel" id="monthly">
+                        <div class="panel-header">
+                            <h3>{{ category_chart_title }}</h3>
+                            <span>{{ category_chart_description }}</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel" id="countries">
+                        <div class="panel-header">
+                            <h3>{{ aggregation_chart_title }}</h3>
+                            <span>{{ aggregation_chart_description }}</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="countryChart"></canvas>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- =====================================
+                 TOP DATA VALUES
+            ====================================== -->
+
+                <section class="products-panel" id="products">
+
+                    <div class="table-header">
+                        <h3>Top Dataset Values</h3>
+
+                        <input type="text" class="search-box" id="productSearch" placeholder="Search values...">
+                    </div>
+
+                    <div class="table-wrap">
+                        <table id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th>Category / Value</th>
+                                    <th>Records</th>
+                                    <th>Total</th>
+                                    <th>Average</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for item in top_values %}
+                                <tr>
+                                    <td class="stock-code">{{ item.label }}</td>
+                                    <td>{{ "{:,}".format(item.records) }}</td>
+                                    <td>{{ "%.2f"|format(item.total) if item.total is not none else "N/A" }}</td>
+                                    <td class="sales-value">{{ "%.2f"|format(item.average) if item.average is not none
+                                        else "N/A" }}</td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4">Upload a dataset to view its analytics.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+
+            <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+            <footer>
+
+                Cloud Data Analytics Platform
+
+                &nbsp; | &nbsp;
+
+                Apache Spark
+
+                &nbsp; + &nbsp;
+
+                AWS S3
+
+                &nbsp; + &nbsp;
+
+                Flask
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================
+     DATASET CHART DATA
+====================================== -->
+
+    <script type="application/json" id="category-data">{{ category_data | tojson }}</script>
+    <script type="application/json" id="aggregation-data">{{ aggregation_data | tojson }}</script>
+
+
+    <!-- =====================================
+     JAVASCRIPT
+====================================== -->
+
+    <script>
+
+        // Load analytics generated from the uploaded dataset.
+
+        const categoryData = JSON.parse(
+            document.getElementById("category-data").textContent
+        );
+
+        const aggregationData = JSON.parse(
+            document.getElementById("aggregation-data").textContent
+        );
+
+        Chart.defaults.font.family = "Inter";
+        Chart.defaults.color = "#918999";
+        Chart.defaults.borderColor = "#eee9f0";
+
+
+        // =====================================
+        // CATEGORY DISTRIBUTION CHART
+        // =====================================
+
+        const categoryCtx = document.getElementById("monthlyChart");
+
+        new Chart(categoryCtx, {
+
+            type: "bar",
+
+            data: {
+                labels: categoryData.map(item => item.label),
+
+                datasets: [{
+                    label: "Records",
+                    data: categoryData.map(item => item.count),
+                    backgroundColor: "rgba(133,103,152,0.72)",
+                    borderColor: "#856798",
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+
+        });
+
+
+        // =====================================
+        // GROUPED AGGREGATION CHART
+        // =====================================
+
+        const aggregationCtx = document.getElementById("countryChart");
+
+        new Chart(aggregationCtx, {
+
+            type: "doughnut",
+
+            data: {
+                labels: aggregationData.map(item => item.label),
+
+                datasets: [{
+                    label: "Total",
+                    data: aggregationData.map(item => item.total),
+                    backgroundColor: [
+                        "#856798",
+                        "#a58ab5",
+                        "#c2accd",
+                        "#684e7b",
+                        "#d1bddb",
+                        "#9277a3",
+                        "#b59cbd",
+                        "#e0d4e7",
+                        "#76558b",
+                        "#c8b3d3"
+                    ],
+                    borderWidth: 3,
+                    borderColor: "#ffffff",
+                    hoverOffset: 8
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "62%",
+
+                plugins: {
+                    legend: {
+                        position: "bottom",
+
+                        labels: {
+                            usePointStyle: true,
+                            pointStyle: "circle",
+                            padding: 12,
+                            font: {
+                                size: 10
+                            }
+                        }
+                    }
+                }
+            }
+
+        });
+
+
+        // =====================================
+        // TABLE SEARCH
+        // =====================================
+
+        document.getElementById("productSearch").addEventListener(
+            "input",
+            function () {
+
+                const search = this.value.toLowerCase();
+
+                document.querySelectorAll(
+                    "#productsTable tbody tr"
+                ).forEach(row => {
+
+                    row.style.display =
+                        row.innerText.toLowerCase().includes(search)
+                            ? ""
+                            : "none";
+
+                });
+
+            }
+        );
+
+    </script>
+
+    {% if benchmark_result %}
+    <script id="benchmark-data" type="application/json">
+    {{ benchmark_result.tasks|tojson }}
+</script>
+    {% endif %}
+
+    <script>
+        // Performance comparison chart uses median execution time.
+        const benchmarkDataElement = document.getElementById("benchmark-data");
+        const benchmarkCanvas = document.getElementById("benchmarkChart");
+
+        if (benchmarkDataElement && benchmarkCanvas) {
+            const benchmarkTasks = JSON.parse(benchmarkDataElement.textContent);
+            const benchmarkLabels = ["local[1]", "local[2]"];
+
+            const benchmarkDatasets = benchmarkTasks.map((task, index) => ({
+                label: task.label,
+                data: task.configurations.map(config => config.median_seconds),
+                backgroundColor: index === 0 ? "#856798" : "#b9a3c8",
+                borderRadius: 5
+            }));
+
+            new Chart(benchmarkCanvas, {
+                type: "bar",
+                data: {
+                    labels: benchmarkLabels,
+                    datasets: benchmarkDatasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: "bottom" },
+                        title: {
+                            display: true,
+                            text: "Median Spark Task Execution Time"
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: "Median Execution Time (seconds)"
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+
+    <script>
+        async function refreshJobHistory() {
+            try {
+                const response = await fetch("/api/jobs", { cache: "no-store" });
+                if (!response.ok) return;
+
+                const data = await response.json();
+                const tbody = document.querySelector("#jobsTable tbody");
+                if (!tbody) return;
+
+                tbody.replaceChildren();
+
+                if (!data.jobs.length) {
+                    const row = document.createElement("tr");
+                    const cell = document.createElement("td");
+                    cell.colSpan = 6;
+                    cell.textContent = "No jobs have been submitted yet.";
+                    row.appendChild(cell);
+                    tbody.appendChild(row);
+                    return;
+                }
+
+                data.jobs.forEach(job => {
+                    const row = document.createElement("tr");
+                    const values = [
+                        job.filename,
+                        job.job_id.substring(0, 8),
+                        job.status.charAt(0).toUpperCase() + job.status.slice(1),
+                        job.start_time || "—",
+                        job.end_time || "—"
+                    ];
+
+                    values.forEach((value, index) => {
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        if (index === 2) {
+                            cell.innerHTML = "";
+                            const badge = document.createElement("span");
+                            badge.className = `job-status status-${job.status}`;
+                            badge.textContent = value;
+                            cell.appendChild(badge);
+                        }
+                        row.appendChild(cell);
+                    });
+
+                    const actions = document.createElement("td");
+                    if (job.status === "completed") {
+                        const view = document.createElement("a");
+                        view.href = `/?job_id=${encodeURIComponent(job.job_id)}`;
+                        view.textContent = "View results";
+                        actions.appendChild(view);
+                        actions.appendChild(document.createTextNode(" | "));
+
+                        const download = document.createElement("a");
+                        download.href = `/download/${encodeURIComponent(job.job_id)}`;
+                        download.textContent = "Download";
+                        actions.appendChild(download);
+                    } else if (job.status === "failed") {
+                        actions.textContent = "Failed";
+                        actions.title = job.error_message || "";
+                    } else {
+                        actions.textContent = "—";
+                    }
+
+                    row.appendChild(actions);
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                console.error("Could not refresh job history:", error);
+            }
+        }
+
+        refreshJobHistory();
+        setInterval(refreshJobHistory, 3000);
+    </script>
+
+</body>
+
+</html>
